@@ -1,0 +1,18 @@
+{
+  "name": "Luyện thi Chứng chỉ Đấu thầu — 390 câu",
+  "short_name": "Đấu Thầu 390",
+  "description": "Phần mềm luyện thi chứng chỉ nghiệp vụ chuyên môn về đấu thầu. Ngân hàng 390 câu hỏi trắc nghiệm, thi thử bấm giờ, sổ câu sai, hoạt động hoàn toàn ngoại tuyến.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1720",
+  "theme_color": "#0f1720",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Tungflows_AI — Công cụ nghiệp vụ đấu thầu",
+  "short_name": "Tungflows_AI",
+  "description": "Bộ công cụ lập HSMT, lập HSDT, chấm thầu và luyện thi chứng chỉ đấu thầu theo Thông tư 79/2025/TT-BTC",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1720",
+  "theme_color": "#0f1720",
+  "categories": ["business", "productivity", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

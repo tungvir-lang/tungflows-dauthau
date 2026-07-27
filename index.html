@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<meta name="description" content="Tungflows_AI — Bộ công cụ nghiệp vụ đấu thầu và luyện thi chứng chỉ theo Thông tư 79/2025/TT-BTC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tungflows_AI">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Tungflows_AI · Bộ công cụ nghiệp vụ đấu thầu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0f1720;--panel:#16212e;--panel2:#1c2937;--line:#2a3a4d;--txt:#e6edf5;
+ --dim:#8fa3ba;--acc:#2f81f7;--ok:#2ea043;--gold:#f0c674}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:20px}
+header{background:linear-gradient(135deg,#12314f,#0f1720);border-bottom:2px solid var(--acc);padding:30px 0 26px}
+.br{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bi{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#2f81f7,#12314f);
+ border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex:0 0 44px}
+.br b{font-size:24px;color:var(--gold);letter-spacing:1px;display:block}
+.br span{font-size:13px;color:var(--dim);display:block;margin-top:2px}
+h1{font-size:23px;line-height:1.35;margin-bottom:8px}
+.sub{font-size:14px;color:var(--dim);line-height:1.65}
+h2{font-size:15px;color:var(--gold);margin:30px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:13px}
+a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;
+ text-decoration:none;color:var(--txt);transition:.15s}
+a.card:hover{border-color:var(--acc);background:var(--panel2);transform:translateY(-2px)}
+a.card .ic{font-size:26px;margin-bottom:9px}
+a.card b{display:block;font-size:16.5px;color:var(--gold);margin-bottom:6px}
+a.card p{font-size:13.5px;color:var(--dim);line-height:1.6}
+a.card .meta{margin-top:11px;font-size:12px;color:var(--acc)}
+.lock{border-color:var(--gold)}
+.lock .meta{color:var(--gold)}
+.note{background:var(--panel);border-left:3px solid var(--acc);padding:13px 16px;border-radius:0 9px 9px 0;
+ font-size:13.5px;color:var(--dim);line-height:1.7;margin:16px 0}
+.note b{color:var(--txt)}
+#install{display:none;background:var(--acc);border:0;color:#fff;padding:11px 20px;border-radius:9px;
+ cursor:pointer;font-size:14.5px;font-weight:600;font-family:inherit;margin-top:16px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px;font-size:12.5px;color:var(--dim);text-align:center;line-height:1.8}
+footer b{color:var(--gold)}
+@media(max-width:600px){h1{font-size:19px}.br b{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <div class="br"><div class="bi">TF</div><div><b>Tungflows_AI</b><span>Công cụ nghiệp vụ đấu thầu</span></div></div>
+ <h1>Bộ công cụ nghiệp vụ đấu thầu &amp; luyện thi chứng chỉ</h1>
+ <p class="sub">Bám nguyên văn Thông tư số 79/2025/TT-BTC ngày 04/8/2025 của Bộ Tài chính.<br>
+ Chạy trực tiếp trên trình duyệt, không cần cài đặt. Sau lần mở đầu dùng được cả khi không có mạng.</p>
+ <button id="install">⬇️ Cài vào máy / điện thoại</button>
+</div></header>
+<div class="w">
+
+<h2>CÔNG CỤ NGHIỆP VỤ — dùng tự do</h2>
+<div class="grid">
+ <a class="card" href="nghiep-vu/lap-hsmt.html">
+  <div class="ic">📋</div><b>Lập hồ sơ mời thầu</b>
+  <p>Bên chủ đầu tư. Tự chọn đúng Mẫu 3A / 4A / 5A / 11A theo loại gói thầu. 97 mục Bảng dữ liệu đấu thầu nguyên văn, kèm gợi ý pháp lý và bộ kiểm tra 14 nhóm lỗi.</p>
+  <div class="meta">Mở công cụ →</div></a>
+
+ <a class="card" href="nghiep-vu/lap-hsdt.html">
+  <div class="ic">📝</div><b>Lập hồ sơ dự thầu</b>
+  <p>Bên nhà thầu. 122 biểu mẫu Chương IV, tách rõ việc của nhà thầu và của chủ đầu tư. 16 điểm tự kiểm tra trước khi nộp, chia mức bị loại / rủi ro cao / cần biết.</p>
+  <div class="meta">Mở công cụ →</div></a>
+
+ <a class="card" href="nghiep-vu/cham-thau.html">
+  <div class="ic">⚖️</div><b>Chấm thầu</b>
+  <p>Tổ chuyên gia. Tự chọn đúng Mẫu 14A / 14B / 14C / 14D theo Điều 30. Chấm 28 tiêu chí tính hợp lệ nguyên văn Mẫu số 01, in báo cáo đánh giá và các phụ lục.</p>
+  <div class="meta">Mở công cụ →</div></a>
+
+ <a class="card" href="nghiep-vu/tai-mau.html">
+  <div class="ic">📥</div><b>Tải 53 mẫu hồ sơ gốc</b>
+  <p>Toàn bộ mẫu ban hành kèm Thông tư 79/2025/TT-BTC, bản Word. Bấm là tải, dùng khi cần đối chiếu bản gốc.</p>
+  <div class="meta">Mở danh mục →</div></a>
+</div>
+
+<h2>LUYỆN THI CHỨNG CHỈ — cần mã kích hoạt</h2>
+<div class="grid">
+ <a class="card lock" href="luyen-thi/index.html">
+  <div class="ic">🎓</div><b>Luyện thi chứng chỉ đấu thầu</b>
+  <p>Ngân hàng 390 câu hỏi trắc nghiệm chia 15 chuyên đề. Học theo chuyên đề, luyện tập, thi thử bấm giờ, sổ câu sai, xuất phiếu kết quả.</p>
+  <div class="meta">🔒 Cần mã kích hoạt riêng cho từng máy — liên hệ Tungflows_AI</div></a>
+</div>
+
+<div class="note">
+ <b>Cách cài vào điện thoại.</b><br>
+ Android (Chrome): bấm dấu ⋮ góc trên phải → "Cài đặt ứng dụng" hoặc "Thêm vào Màn hình chính".<br>
+ iPhone (Safari): bấm biểu tượng Chia sẻ → "Thêm vào MH chính".<br>
+ Cài xong dùng được cả khi không có mạng.
+</div>
+
+<div class="note" style="border-left-color:var(--gold)">
+ <b>Lưu ý về trách nhiệm.</b><br>
+ Đây là công cụ hỗ trợ nghiệp vụ, không thay thế chuyên môn của tổ chuyên gia và chủ đầu tư.
+ Người ký hồ sơ chịu trách nhiệm rà soát và quyết định cuối cùng.
+ Câu chữ mẫu lấy từ bản Word phổ biến trên mạng — khi soạn hồ sơ thật nên đối chiếu lại với bản có dấu trên cổng chinhphu.vn.
+</div>
+
+<footer>
+ <b>Tungflows_AI</b> — Bộ công cụ nghiệp vụ đấu thầu<br>
+ Dữ liệu mẫu trích nguyên văn Thông tư số 79/2025/TT-BTC ngày 04/8/2025 của Bộ Tài chính<br>
+ Hệ thống mạng đấu thầu quốc gia: muasamcong.mof.gov.vn
+</footer>
+</div>
+<script>
+let dp=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;
+ const b=document.getElementById('install');b.style.display='inline-block';
+ b.onclick=async()=>{dp.prompt();await dp.userChoice;dp=null;b.style.display='none';};});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))
+ navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>

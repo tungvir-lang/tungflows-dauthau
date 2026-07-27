@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tungflows_AI · LẬP HSDT — Hồ sơ dự thầu theo TT 79/2025/TT-BTC</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f1720;--panel:#16212e;--panel2:#1c2937;--line:#2a3a4d;--txt:#e6edf5;
+ --dim:#8fa3ba;--acc:#2f81f7;--ok:#2ea043;--bad:#e5534b;--warn:#d29922;--gold:#f0c674}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 "Segoe UI",system-ui,Arial,sans-serif}
+.wrap{max-width:1150px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#12314f,#0f1720);border-bottom:2px solid var(--acc);padding:14px 0}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.brand .bi{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#2f81f7,#12314f);
+ border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.brand b{font-size:14.5px;letter-spacing:.6px;color:var(--gold)}
+.brand span{font-size:11px;color:var(--dim);border-left:1px solid var(--line);padding-left:9px}
+h1{font-size:18px}h1 small{display:block;font-size:12px;color:var(--dim);font-weight:400;margin-top:3px}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}
+.steps div{flex:1;min-width:130px;background:var(--panel);border:1px solid var(--line);border-radius:9px;
+ padding:9px 12px;font-size:12.5px;color:var(--dim);cursor:pointer;position:relative}
+.steps div b{display:block;font-size:13.5px;color:var(--txt);margin-top:2px}
+.steps div.on{border-color:var(--acc);background:#12314f}
+.steps div.on b{color:var(--gold)}
+.steps div.done{border-color:var(--ok)}
+.steps div.done::after{content:"✓";position:absolute;right:10px;top:9px;color:var(--ok);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.card>b{font-size:16px;color:var(--gold)}
+label{display:block;font-size:12.5px;color:var(--dim);margin:11px 0 4px}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+ padding:9px 11px;border-radius:7px;font-size:14px;width:100%;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+button{background:var(--acc);border:0;color:#fff;padding:10px 18px;border-radius:8px;cursor:pointer;
+ font-size:14px;font-weight:600;font-family:inherit}
+button.g{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}
+button.r{background:#8a3b1e}button.ok{background:var(--ok)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--panel2);font-size:12px;color:var(--gold)}
+.note{font-size:12.5px;color:var(--dim);margin-top:8px}
+.mau{background:#12314f;border-left:3px solid var(--acc);padding:12px 15px;border-radius:0 8px 8px 0;margin-top:14px}
+.mau b{color:var(--gold);font-size:17px}
+.warn{background:#3a2a10;border-left:3px solid var(--warn);padding:10px 13px;border-radius:0 8px 8px 0;margin:9px 0;font-size:13.5px}
+.err{background:#3a1614;border-left:3px solid var(--bad);padding:10px 13px;border-radius:0 8px 8px 0;margin:9px 0;font-size:13.5px}
+.good{background:#10331c;border-left:3px solid var(--ok);padding:10px 13px;border-radius:0 8px 8px 0;margin:9px 0;font-size:13.5px}
+.chk{display:grid;grid-template-columns:58px 1fr 210px;gap:8px;align-items:center;padding:7px 9px;
+ border-bottom:1px solid var(--line);font-size:13.5px}
+.chk:hover{background:var(--panel2)}
+.chk.sub{padding-left:26px;font-size:13px;color:var(--dim)}
+.chk .stt{font-weight:700;color:var(--gold);font-size:12.5px}
+.rad{display:flex;gap:5px}
+.rad label{margin:0;display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--txt);
+ background:var(--panel2);border:1px solid var(--line);padding:4px 9px;border-radius:6px;cursor:pointer}
+.rad label.sel-d{background:#10331c;border-color:var(--ok)}
+.rad label.sel-k{background:#3a1614;border-color:var(--bad)}
+.rad label.sel-n{background:var(--panel2);border-color:var(--dim)}
+.rad input{width:auto;margin:0}
+.nt{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px;margin-bottom:9px}
+.nt b{color:var(--gold)}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:20px;
+ padding:2px 10px;font-size:11.5px;margin-right:5px}
+.pill.d{border-color:var(--ok);color:#7ee787}.pill.k{border-color:var(--bad);color:#ffa198}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:16px 0 30px;font-size:12px;color:var(--dim);text-align:center}
+.hidden{display:none!important}
+.prog{height:7px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:var(--ok)}
+.bdl{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:10px}
+.bdl.auto{opacity:.62}
+.bdl-h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.bdl-h b{color:var(--gold);font-size:14px}
+.bdl-n{font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:8px}
+.hd{background:#12314f;border-left:3px solid var(--acc);padding:8px 11px;border-radius:0 7px 7px 0;font-size:12.5px;margin-bottom:8px;line-height:1.6}
+.tag{background:#3d3728;color:var(--gold);border-radius:20px;padding:1px 9px;font-size:11px}
+.tc{background:var(--panel2);border-radius:8px;padding:12px;margin-top:8px;max-height:520px;overflow:auto;font-size:13px;line-height:1.65}
+.tc p{margin-bottom:7px}
+label.ck{display:flex;gap:7px;align-items:center;color:var(--txt);font-size:13px;margin:6px 0}
+label.ck input{width:auto}
+label.bm{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);
+ border-radius:8px;padding:10px 12px;margin-bottom:7px;cursor:pointer;font-size:13.5px}
+label.bm:hover{border-color:var(--acc)}
+label.bm.ok{border-color:var(--ok);background:#10331c}
+label.bm input{width:auto;margin-top:3px;flex:0 0 auto}
+.bm-t{flex:1;line-height:1.5}
+.tag.warn{background:#3d3728;color:#f0c674}
+.tag.bad{background:#4a1f1c;color:#ffa198}
+.lo{background:var(--panel2);border:1px solid var(--line);border-left-width:3px;border-radius:0 9px 9px 0;padding:11px 13px;margin-bottom:9px}
+.lo.chet{border-left-color:var(--bad)}.lo.nang{border-left-color:var(--warn)}.lo.luu{border-left-color:var(--acc)}
+.lo.ok{opacity:.55;border-left-color:var(--ok)}
+.lo-h{display:flex;gap:9px;align-items:center;cursor:pointer;font-size:14px;margin-bottom:5px}
+.lo-h input{width:auto;flex:0 0 auto}.lo-h b{flex:1;line-height:1.45}
+.lo-d{font-size:13px;color:var(--dim);line-height:1.65;margin-left:26px}
+.lo-c{font-size:12px;color:#6b7f96;margin-left:26px;margin-top:4px;font-style:italic}
+td.c,th.c{text-align:center}
+details{margin-top:9px}summary{cursor:pointer;color:var(--acc);font-size:13px}
+@media print{
+ body{background:#fff;color:#000;font-family:"Times New Roman",serif;font-size:12pt}
+ header,.steps,.bar,button,footer,.noprint{display:none!important}
+ .card{border:0;background:#fff;padding:0;margin:0}
+ .wrap{max-width:100%;padding:0}
+ table,th,td{border:1px solid #000!important;font-size:10.5pt}
+ th{background:#e8e8e8!important;color:#000!important}
+ h1,h2,h3,b{color:#000!important}
+ .mau,.warn,.err,.good{background:#fff!important;border:1px solid #000;color:#000}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="bi">TF</div><b>Tungflows_AI</b><span>Công cụ nghiệp vụ đấu thầu</span></div>
+ <h1>LẬP HỒ SƠ DỰ THẦU (E-HSDT)<small>Dành cho NHÀ THẦU · Danh mục biểu mẫu và bộ tự kiểm tra theo Thông tư số 79/2025/TT-BTC</small></h1>
+</div></header>
+<div class="wrap">
+ <div class="steps" id="steps"></div>
+ <div id="app"></div>
+ <footer>
+  <b style="color:var(--gold)">Tungflows_AI</b> · Dữ liệu mẫu trích nguyên văn Thông tư 79/2025/TT-BTC<br>
+  Công cụ hỗ trợ nghiệp vụ. Người ký báo cáo chịu trách nhiệm rà soát và quyết định cuối cùng.
+ </footer>
+</div>
+<script>
+
+const HSDT =
+{"3A":{"ma":"3A","loai_goi_thau":"Xây lắp","nguon":"Chương IV Mẫu số 3A ban hành kèm Thông tư số 79/2025/TT-BTC ngày 04/8/2025","bieu_mau":[{"stt":1,"ten":"Mẫu số 01A. Bảng kê hạng mục công việc (áp dụng loại hợp đồng trọn gói)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":2,"ten":"Mẫu số 01B. Bảng khối lượng công việc mời thầu (áp dụng hợp đồng theo đơn giá cố định)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":3,"ten":"Mẫu số 01C. Bảng khối lượng công việc mời thầu (áp dụng hợp đồng theo đơn giá điều chỉnh)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":4,"ten":"Mẫu số 01D. Bảng khối lượng công việc mời thầu (áp dụng hợp đồng theo kết quả đầu ra)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":5,"ten":"Mẫu số 01E. Bảng kê hạng mục công việc (áp dụng hợp đồng hỗn hợp)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":6,"ten":"Mẫu số 01F. Bảng tiến độ thực hiện","cach":"Webform","cua":"Chủ đầu tư"},{"stt":7,"ten":"Mẫu số 02. Đơn dự thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":8,"ten":"Mẫu số 03. Thỏa thuận liên danh","cach":"Webform","cua":"Nhà thầu"},{"stt":9,"ten":"Mẫu số 04A. Bảo lãnh dự thầu (áp dụng trong trường hợp nhà thầu độc lập)","cach":"Scan và đính kèm hoặc bảo lãnh điện tử","cua":"Nhà thầu"},{"stt":10,"ten":"Mẫu số 04B. Bảo lãnh dự thầu (áp dụng trong trường hợp nhà thầu liên danh)","cach":"Scan và đính kèm hoặc bảo lãnh điện tử","cua":"Nhà thầu"},{"stt":11,"ten":"Mẫu số 05. Hợp đồng tương tự do nhà thầu thực hiện","cach":"Webform","cua":"Nhà thầu"},{"stt":12,"ten":"Mẫu số 06A. Bảng đề xuất nhân sự chủ chốt","cach":"Webform","cua":"Nhà thầu"},{"stt":13,"ten":"Mẫu số 06B. Bảng lý lịch chuyên môn của nhân sự chủ chốt","cach":"Webform","cua":"Nhà thầu"},{"stt":14,"ten":"Mẫu số 06C. Bảng kinh nghiệm chuyên môn","cach":"Webform","cua":"Nhà thầu"},{"stt":15,"ten":"Mẫu số 06D. Bảng kê khai thiết bị thi công chủ yếu","cach":"Webform","cua":"Nhà thầu"},{"stt":16,"ten":"Mẫu số 07. Hợp đồng xây lắp, EPC, EC, PC, chìa khóa trao tay không hoàn thành trong quá khứ","cach":"Webform","cua":"Nhà thầu"},{"stt":17,"ten":"Mẫu số 08A. Tình hình tài chính của nhà thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":18,"ten":"Mẫu số 08B. Nguồn lực tài chính","cach":"Webform","cua":"Nhà thầu"},{"stt":19,"ten":"Mẫu số 08C. Nguồn lực tài chính hàng tháng cho các hợp đồng đang thực hiện","cach":"Webform","cua":"Nhà thầu"},{"stt":20,"ten":"Mẫu số 09A. Phạm vi công việc sử dụng nhà thầu phụ","cach":"Webform","cua":"Nhà thầu"},{"stt":21,"ten":"Mẫu số 09B. Bảng kê khai nhà thầu phụ đặc biệt","cach":"Webform","cua":"Nhà thầu"},{"stt":22,"ten":"Mẫu số 09C. Danh sách công ty con, công ty thành viên đảm nhận phần công việc của gói thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":22,"ten":"Mẫu số 10. Bảng tiến độ thực hiện","cach":"Webform","cua":"Nhà thầu"},{"stt":23,"ten":"Mẫu số 11A. Bảng tổng hợp giá dự thầu (áp dụng hợp đồng trọn gói)","cach":"Webform","cua":"Nhà thầu"},{"stt":24,"ten":"Mẫu số 11B. Bảng tổng hợp giá dự thầu (áp dụng hợp đồng theo đơn giá cố định)","cach":"Webform","cua":"Nhà thầu"},{"stt":25,"ten":"Mẫu số 11C. Bảng tổng hợp giá dự thầu (áp dụng hợp đồng theo đơn giá điều chỉnh)","cach":"Webform","cua":"Nhà thầu"},{"stt":26,"ten":"Mẫu số 11D. Bảng tổng hợp giá dự thầu (áp dụng hợp đồng theo kết quả đầu ra)","cach":"Webform","cua":"Nhà thầu"},{"stt":27,"ten":"Mẫu số 11E. Bảng tổng hợp giá dự thầu (áp dụng hợp đồng hỗn hợp)","cach":"Webform","cua":"Nhà thầu"},{"stt":28,"ten":"Mẫu số 12A. Bảng kê công nhật","cach":"Webform","cua":"Nhà thầu"},{"stt":29,"ten":"Mẫu số 12B. Bảng kê các khoản tạm tính","cach":"Webform","cua":"Nhà thầu"},{"stt":30,"ten":"Mẫu số 12C. Bảng kê số liệu điều chỉnh","cach":"","cua":"Nhà thầu"}]},"4A":{"ma":"4A","loai_goi_thau":"Mua sắm hàng hóa","nguon":"Chương IV Mẫu số 4A ban hành kèm Thông tư số 79/2025/TT-BTC ngày 04/8/2025","bieu_mau":[{"stt":1,"ten":"Mẫu số 01A. Phạm vi cung cấp hàng hóa (Áp dụng đối với hợp đồng trọn gói)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":2,"ten":"Mẫu số 01B. Phạm vi cung cấp hàng hóa (Áp dụng đối với hợp đồng theo đơn giá)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":3,"ten":"Mẫu số 01C. Phạm vi cung cấp hàng hóa (Áp dụng đối với hợp đồng hỗn hợp)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":4,"ten":"Mẫu số 01D. Các dịch vụ liên quan","cach":"Webform","cua":"Chủ đầu tư"},{"stt":5,"ten":"Mẫu số 01E. Vật tư, phụ tùng thay thế","cach":"Webform","cua":"Chủ đầu tư"},{"stt":6,"ten":"Mẫu số 02A. Đơn dự thầu (áp dụng đối với nhà thầu là tổ chức)","cach":"Webform","cua":"Nhà thầu"},{"stt":7,"ten":"Mẫu số 02B. Đơn dự thầu (áp dụng đối với nhà thầu là cá nhân, nhóm cá nhân sản xuất sản phẩm đổi mới sáng tạo)","cach":"Webform","cua":"Nhà thầu"},{"stt":8,"ten":"Mẫu số 02C. Văn bản thỏa thuận (áp dụng đối với nhóm cá nhân sản xuất sản phẩm đổi mới sáng tạo)","cach":"Webform","cua":"Nhà thầu"},{"stt":9,"ten":"Mẫu số 03. Thỏa thuận liên danh","cach":"Webform","cua":"Nhà thầu"},{"stt":10,"ten":"Mẫu số 04A. Bảo lãnh dự thầu (áp dụng đối với nhà thầu độc lập)","cach":"Scan và đính kèm hoặc bảo lãnh điện tử","cua":"Nhà thầu"},{"stt":11,"ten":"Mẫu số 04B. Bảo lãnh dự thầu (áp dụng đối với nhà thầu liên danh)","cach":"Scan và đính kèm hoặc bảo lãnh điện tử","cua":"Nhà thầu"},{"stt":12,"ten":"Mẫu số 05A. Hợp đồng tương tự do nhà thầu thực hiện (áp dụng đối với nhà thầu thương mại)","cach":"Webform","cua":"Nhà thầu"},{"stt":13,"ten":"Mẫu số 05B. Kê khai năng lực sản xuất hàng hóa (áp dụng đối với nhà thầu là nhà sản xuất)","cach":"Webform","cua":"Nhà thầu"},{"stt":14,"ten":"Mẫu số 06A. Bảng đề xuất nhân sự chủ chốt","cach":"Webform","cua":"Nhà thầu"},{"stt":15,"ten":"Mẫu số 06B. Bảng lý lịch chuyên môn của nhân sự chủ chốt","cach":"Webform","cua":"Nhà thầu"},{"stt":16,"ten":"Mẫu số 06C. Bảng kinh nghiệm chuyên môn","cach":"Webform","cua":"Nhà thầu"},{"stt":17,"ten":"Mẫu số 07. Hợp đồng cung cấp hàng hóa, EPC, EP, PC, chìa khóa trao tay không hoàn thành do lỗi của nhà thầu trong quá khứ","cach":"Webform","cua":"Nhà thầu"},{"stt":18,"ten":"Mẫu số 08. Tình hình tài chính của nhà thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":19,"ten":"Mẫu số 09A. Phạm vi công việc sử dụng nhà thầu phụ","cach":"Webform","cua":"Nhà thầu"},{"stt":20,"ten":"Mẫu số 09B. Danh sách các công ty con, công ty thành viên đảm nhận phần công việc của gói thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":21,"ten":"Mẫu số 10A. Bảng tiến độ cung cấp","cach":"Webform","cua":"Nhà thầu"},{"stt":22,"ten":"Mẫu số 10B. Đề xuất về hàng hóa của nhà thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":23,"ten":"Mẫu số 11.1. Bảng tổng hợp giá dự thầu (Trường hợp E-HSMT yêu cầu chào thầu theo Mẫu số 12.1 Chương này)","cach":"Webform","cua":"Nhà thầu"},{"stt":24,"ten":"Mẫu số 11.2. Bảng tổng hợp giá dự thầu (Trường hợp E-HSMT yêu cầu chào thầu theo Mẫu số 12.2 Chương này)","cach":"Webform","cua":"Nhà thầu"},{"stt":25,"ten":"Mẫu số 12.1A. Bảng giá dự thầu của hàng hóa (áp dụng loại hợp đồng trọn gói)","cach":"Webform","cua":"Nhà thầu"},{"stt":26,"ten":"Mẫu số 12.1B. Bảng giá dự thầu của hàng hóa (áp dụng loại hợp đồng theo đơn giá)","cach":"Webform","cua":"Nhà thầu"},{"stt":27,"ten":"Mẫu số 12.1C. Bảng giá dự thầu của hàng hóa (áp dụng loại hợp đồng hỗn hợp)","cach":"Webform","cua":"Nhà thầu"},{"stt":28,"ten":"Mẫu số 12.2A. Bảng giá dự thầu của hàng hóa (áp dụng loại hợp đồng trọn gói)","cach":"Webform","cua":"Nhà thầu"},{"stt":29,"ten":"Mẫu số 12.2B. Bảng giá dự thầu của hàng hóa (áp dụng loại hợp đồng theo đơn giá)","cach":"Webform","cua":"Nhà thầu"},{"stt":30,"ten":"Mẫu số 12.2C. Bảng giá dự thầu của hàng hóa (áp dụng loại hợp đồng hỗn hợp)","cach":"Webform","cua":"Nhà thầu"},{"stt":31,"ten":"Mẫu số 13A. Bảng giá dự thầu cho các dịch vụ liên quan (áp dụng loại hợp đồng trọn gói và loại hợp đồng theo đơn giá)","cach":"Webform","cua":"Nhà thầu"},{"stt":32,"ten":"Mẫu số 13B. Bảng giá dự thầu cho các dịch vụ liên quan (áp dụng cho loại hợp đồng hỗn hợp)","cach":"Webform","cua":"Nhà thầu"},{"stt":33,"ten":"Mẫu số 14A. Bảng giá vật tư, phụ tùng thay thế (Áp dụng trong trường hợp yêu cầu nhà thầu tự đề xuất)","cach":"Webform","cua":"Nhà thầu"},{"stt":34,"ten":"Mẫu số 14B. Bảng giá vật tư, phụ tùng thay thế (Áp dụng trong trường hợp Chủ đầu tư yêu cầu)","cach":"Webform","cua":"Nhà thầu"},{"stt":35,"ten":"Mẫu số 15A. Bảng kê hàng hóa thuộc đối tượng được hưởng ưu đãi","cach":"Webform","cua":"Nhà thầu"},{"stt":36,"ten":"Mẫu số 15B. Chi phí sản xuất trong nước đối với hàng hóa được hưởng ưu đãi (trường hợp kê khai chi phí nhập ngoại)","cach":"Webform","cua":"Nhà thầu"},{"stt":37,"ten":"Mẫu số 15C. Chi phí sản xuất trong nước đối với hàng hóa được hưởng ưu đãi (trường hợp kê khai chi phí sản xuất tại Việt Nam)","cach":"Webform","cua":"Nhà thầu"}]},"5A":{"ma":"5A","loai_goi_thau":"Dịch vụ phi tư vấn","nguon":"Chương IV Mẫu số 5A ban hành kèm Thông tư số 79/2025/TT-BTC ngày 04/8/2025","bieu_mau":[{"stt":1,"ten":"Mẫu số 01A. Phạm vi cung cấp (áp dụng đối với loại hợp đồng trọn gói, hợp đồng theo kết quả đầu ra)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":2,"ten":"Mẫu số 01B. Phạm vi cung cấp (áp dụng đối với loại hợp đồng theo đơn giá cố định)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":3,"ten":"Mẫu số 01C. Phạm vi cung cấp (áp dụng đối với loại hợp đồng theo đơn giá điều chỉnh)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":4,"ten":"Mẫu số 01D. Phạm vi cung cấp (áp dụng đối với loại hợp đồng theo tỷ lệ phần trăm)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":5,"ten":"Mẫu số 01E. Phạm vi cung cấp (áp dụng đối với loại hợp đồng theo thời gian)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":6,"ten":"Mẫu số 01G. Phạm vi cung cấp (áp dụng đối với loại hợp đồng hỗn hợp)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":7,"ten":"Mẫu số 02. Đơn dự thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":8,"ten":"Mẫu số 03. Thỏa thuận liên danh","cach":"Webform","cua":"Nhà thầu"},{"stt":9,"ten":"Mẫu số 04A. Bảo lãnh dự thầu (áp dụng trong trường hợp nhà thầu độc lập)","cach":"Scan đính kèm lên Hệ thống hoặc bảo lãnh điện tử","cua":"Nhà thầu"},{"stt":10,"ten":"Mẫu số 04B. Bảo lãnh dự thầu (áp dụng trong trường hợp nhà thầu liên danh)","cach":"Scan đính kèm lên Hệ thống hoặc bảo lãnh điện tử","cua":"Nhà thầu"},{"stt":11,"ten":"Mẫu số 05. Hợp đồng tương tự do nhà thầu thực hiện","cach":"Webform","cua":"Nhà thầu"},{"stt":12,"ten":"Mẫu số 06A. Bảng đề xuất nhân sự chủ chốt","cach":"Webform","cua":"Nhà thầu"},{"stt":13,"ten":"Mẫu số 06B. Bảng lý lịch chuyên môn của nhân sự chủ chốt","cach":"Webform","cua":"Nhà thầu"},{"stt":14,"ten":"Mẫu số 06C. Bảng kinh nghiệm chuyên môn","cach":"Webform","cua":"Nhà thầu"},{"stt":15,"ten":"Mẫu số 06D. Bảng kê khai thiết bị chủ yếu","cach":"Webform","cua":"Nhà thầu"},{"stt":16,"ten":"Mẫu số 07. Hợp đồng cung cấp dịch vụ phi tư vấn không hoàn thành do lỗi của nhà thầu trong quá khứ","cach":"Webform","cua":"Nhà thầu"},{"stt":17,"ten":"Mẫu số 08. Tình hình tài chính của nhà thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":18,"ten":"Mẫu số 09A. Phạm vi công việc sử dụng nhà thầu phụ","cach":"Webform","cua":"Nhà thầu"},{"stt":19,"ten":"Mẫu số 09B. Danh sách các công ty con, công ty thành viên đảm nhận phần công việc của gói thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":20,"ten":"Mẫu số 10A. Bảng tiến độ thực hiện (áp dụng đối với loại hợp đồng trọn gói, hợp đồng theo kết quả đầu ra, hợp đồng theo đơn giá cố định, hợp đồng theo đơn giá điều chỉnh)","cach":"Webform","cua":"Nhà thầu"},{"stt":21,"ten":"Mẫu số 10B. Bảng tiến độ thực hiện (áp dụng đối với loại hợp đồng theo tỷ lệ phần trăm)","cach":"Webform","cua":"Nhà thầu"},{"stt":22,"ten":"Mẫu số 10C. Bảng tiến độ thực hiện (áp dụng đối với loại hợp đồng theo thời gian)","cach":"Webform","cua":"Nhà thầu"},{"stt":23,"ten":"Mẫu số 10D. Bảng tiến độ thực hiện (áp dụng đối với loại hợp đồng hỗn hợp)","cach":"Webform","cua":"Nhà thầu"},{"stt":24,"ten":"Mẫu số 11A. Bảng giá dự thầu (áp dụng đối với loại hợp đồng trọn gói, hợp đồng theo kết quả đầu ra)","cach":"Webform","cua":"Nhà thầu"},{"stt":25,"ten":"Mẫu số 11B. Bảng giá dự thầu (áp dụng đối với loại hợp đồng theo đơn giá cố định)","cach":"Webform","cua":"Nhà thầu"},{"stt":26,"ten":"Mẫu số 11C. Bảng giá dự thầu (áp dụng đối với loại hợp đồng theo đơn giá điều chỉnh)","cach":"Webform","cua":"Nhà thầu"},{"stt":27,"ten":"Mẫu số 11D. Bảng giá dự thầu (áp dụng đối với loại hợp đồng theo tỷ lệ phần trăm)","cach":"Webform","cua":"Nhà thầu"},{"stt":28,"ten":"Mẫu số 11E. Bảng giá dự thầu (áp dụng đối với loại hợp đồng theo thời gian)","cach":"Webform","cua":"Nhà thầu"},{"stt":29,"ten":"Mẫu số 11G. Bảng giá dự thầu (áp dụng đối với loại hợp đồng hỗn hợp)","cach":"Webform","cua":"Nhà thầu"},{"stt":30,"ten":"Mẫu số 12. Bảng kê khai dịch vụ được hưởng ưu đãi","cach":"Webform","cua":"Nhà thầu"}]},"11A":{"ma":"11A","loai_goi_thau":"Máy đặt, máy mượn (thiết bị y tế)","nguon":"Chương IV Mẫu số 11A ban hành kèm Thông tư số 79/2025/TT-BTC ngày 04/8/2025","bieu_mau":[{"stt":1,"ten":"Mẫu số 01.1. Phạm vi cung cấp (áp dụng đối với loại hợp đồng theo đơn giá cố định)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":2,"ten":"Mẫu số 01.2. Phạm vi cung cấp (áp dụng đối với loại hợp đồng theo đơn giá điều chỉnh)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":3,"ten":"Mẫu số 01.3. Phạm vi cung cấp (áp dụng đối với loại hợp đồng hỗn hợp)","cach":"Webform","cua":"Chủ đầu tư"},{"stt":4,"ten":"Mẫu số 02A. Đơn dự thầu (áp dụng đối với nhà thầu là tổ chức)","cach":"Webform","cua":"Nhà thầu"},{"stt":5,"ten":"Mẫu số 02B. Đơn dự thầu (áp dụng đối với nhà thầu là cá nhân, nhóm cá nhân sản xuất sản phẩm đổi mới sáng tạo)","cach":"Webform","cua":"Nhà thầu"},{"stt":6,"ten":"Mẫu số 02C. Văn bản thỏa thuận (áp dụng đối với nhóm cá nhân sản xuất sản phẩm đổi mới sáng tạo)","cach":"Webform","cua":"Nhà thầu"},{"stt":7,"ten":"Mẫu số 03. Thỏa thuận liên danh","cach":"Webform","cua":"Nhà thầu"},{"stt":8,"ten":"Mẫu số 04A. Bảo lãnh dự thầu (áp dụng đối với nhà thầu độc lập)","cach":"Scan và đính kèm hoặc bảo lãnh điện tử","cua":"Nhà thầu"},{"stt":9,"ten":"Mẫu số 04B. Bảo lãnh dự thầu (áp dụng đối với nhà thầu liên danh)","cach":"Scan và đính kèm hoặc bảo lãnh điện tử","cua":"Nhà thầu"},{"stt":10,"ten":"Mẫu số 05. Hợp đồng tương tự do nhà thầu thực hiện","cach":"Webform","cua":"Nhà thầu"},{"stt":11,"ten":"Mẫu số 06A. Bảng đề xuất nhân sự chủ chốt","cach":"Webform","cua":"Nhà thầu"},{"stt":12,"ten":"Mẫu số 06B. Bảng lý lịch chuyên môn của nhân sự chủ chốt","cach":"Webform","cua":"Nhà thầu"},{"stt":13,"ten":"Mẫu số 06C. Bảng kinh nghiệm chuyên môn","cach":"Webform","cua":"Nhà thầu"},{"stt":14,"ten":"Mẫu số 07. Hợp đồng cung cấp hàng hóa, dịch vụ phi tư vấn không hoàn thành do lỗi của nhà thầu trong quá khứ","cach":"Webform","cua":"Nhà thầu"},{"stt":15,"ten":"Mẫu số 08. Tình hình tài chính của nhà thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":16,"ten":"Mẫu số 09. Danh sách các công ty con, công ty thành viên đảm nhận phần công việc của gói thầu","cach":"Webform","cua":"Nhà thầu"},{"stt":17,"ten":"Mẫu số 10A. Bảng tiến độ cung cấp","cach":"Webform","cua":"Nhà thầu"},{"stt":18,"ten":"Mẫu số 10B. Đề xuất về thiết bị y tế nhà thầu cho mượn","cach":"Webform","cua":"Nhà thầu"},{"stt":19,"ten":"Mẫu số 11A. Bảng giá dự thầu (áp dụng loại hợp đồng theo đơn giá cố định)","cach":"Webform","cua":"Nhà thầu"},{"stt":20,"ten":"Mẫu số 11B. Bảng giá dự thầu (áp dụng loại hợp đồng theo đơn giá điều chỉnh)","cach":"Webform","cua":"Nhà thầu"},{"stt":21,"ten":"Mẫu số 11C. Bảng giá dự thầu (áp dụng loại hợp đồng hỗn hợp)","cach":"Webform","cua":"Nhà thầu"},{"stt":22,"ten":"Mẫu số 12A. Bảng kê khai hàng hóa được hưởng ưu đãi","cach":"Webform","cua":"Nhà thầu"},{"stt":23,"ten":"Mẫu số 12B. Bảng kê khai chi phí sản xuất trong nước đối với hàng hóa được hưởng ưu đãi (trường hợp kê khai chi phí nhập ngoại)","cach":"Webform","cua":"Nhà thầu"},{"stt":24,"ten":"Mẫu số 12C. Bảng kê khai chi phí sản xuất trong nước đối với hàng hóa được hưởng ưu đãi (trường hợp kê khai chi phí sản xuất tại Việt Nam)","cach":"Webform","cua":"Nhà thầu"}]}}
+/* ============ Tungflows_AI — Mô-đun AI (tùy chọn) ============ */
+const AIK='tf_ai_cfg';
+let AI={on:false,nha:'claude',key:'',model:''};
+try{const r=localStorage.getItem(AIK);if(r)AI=Object.assign(AI,JSON.parse(r));}catch(e){}
+const aiSave=()=>{try{localStorage.setItem(AIK,JSON.stringify(AI));}catch(e){}};
+const NHA={
+ claude:{ten:'Claude (Anthropic)',url:'https://api.anthropic.com/v1/messages',mac:'claude-sonnet-5',
+   lay:'console.anthropic.com → API Keys'},
+ openai:{ten:'ChatGPT (OpenAI)',url:'https://api.openai.com/v1/chat/completions',mac:'gpt-4o',
+   lay:'platform.openai.com → API keys'}
+};
+async function aiHoi(hethong,nguoidung){
+  if(!AI.key) throw new Error('Chưa nhập khóa API. Vào mục "AI hỗ trợ" để cài đặt.');
+  const n=NHA[AI.nha], model=AI.model||n.mac;
+  let res,body,head={'Content-Type':'application/json'};
+  if(AI.nha==='claude'){
+    head['x-api-key']=AI.key; head['anthropic-version']='2023-06-01';
+    head['anthropic-dangerous-direct-browser-access']='true';
+    body={model,max_tokens:2000,system:hethong,messages:[{role:'user',content:nguoidung}]};
+  }else{
+    head['Authorization']='Bearer '+AI.key;
+    body={model,max_tokens:2000,messages:[{role:'system',content:hethong},{role:'user',content:nguoidung}]};
+  }
+  res=await fetch(n.url,{method:'POST',headers:head,body:JSON.stringify(body)});
+  if(!res.ok){
+    const t=await res.text().catch(()=>'');
+    if(res.status===401) throw new Error('Khóa API không đúng hoặc đã hết hạn.');
+    if(res.status===429) throw new Error('Vượt giới hạn gọi API. Chờ ít phút rồi thử lại.');
+    throw new Error('Lỗi '+res.status+'. '+t.slice(0,200));
+  }
+  const j=await res.json();
+  return AI.nha==='claude' ? (j.content||[]).map(x=>x.text||'').join('') : (j.choices?.[0]?.message?.content||'');
+}
+const AI_SYS=`Bạn là chuyên gia đấu thầu Việt Nam, nắm vững Luật Đấu thầu số 22/2023/QH15 (sửa đổi bởi Luật 57/2024 và Luật 90/2025), Nghị định 214/2025/NĐ-CP và Thông tư 79/2025/TT-BTC.
+Nhiệm vụ: rà soát nội dung người dùng đưa ra, chỉ ra rủi ro pháp lý cụ thể và đề xuất cách sửa.
+Yêu cầu:
+- Trả lời bằng tiếng Việt, ngắn gọn, đi thẳng vấn đề.
+- Mỗi vấn đề nêu rõ: (1) sai ở đâu, (2) căn cứ điều khoản nào, (3) sửa thế nào.
+- Nếu không chắc chắn về một quy định, nói rõ là không chắc thay vì đoán.
+- Không bịa số hiệu điều khoản. Nếu không nhớ chính xác thì mô tả nội dung quy định thay vì ghi số điều.
+- Kết thúc bằng một câu nhắc rằng đây là ý kiến tham khảo, người ký chịu trách nhiệm cuối cùng.`;
+
+function aiCard(){
+  const n=NHA[AI.nha];
+  return `<div class="card"><b>🤖 AI hỗ trợ rà soát <span class="tag">tùy chọn</span></b>
+   <p class="note">Bộ kiểm tra pháp lý phía trên chạy offline và luôn hoạt động. Phần AI này là <b>thêm</b>, dùng để rà soát câu chữ tự do. Bật thì cần Internet và khóa API riêng của anh.</p>
+   <label class="ck"><input type="checkbox" id="aion" ${AI.on?'checked':''}> Bật AI hỗ trợ</label>
+   <div id="aicfg" class="${AI.on?'':'hidden'}">
+    <div class="g2">
+     <div><label>Nhà cung cấp</label><select id="ainha">${Object.entries(NHA).map(([k,v])=>`<option value="${k}" ${AI.nha===k?'selected':''}>${v.ten}</option>`).join('')}</select></div>
+     <div><label>Mô hình (để trống dùng mặc định: ${n.mac})</label><input id="aimodel" value="${esc(AI.model)}" placeholder="${n.mac}"></div>
+    </div>
+    <label>Khóa API</label>
+    <input type="password" id="aikey" value="${esc(AI.key)}" placeholder="Dán khóa API vào đây">
+    <p class="note">Lấy khóa tại: ${n.lay}. Khóa chỉ lưu trong trình duyệt máy này, không gửi đi đâu ngoài nhà cung cấp anh chọn.</p>
+    <div class="warn" style="margin-top:10px"><b>Cần biết trước khi dùng</b>
+     <div class="note" style="color:inherit">Gọi API có tính phí theo lượt dùng, do anh trả cho nhà cung cấp. Nội dung anh gửi đi sẽ rời khỏi máy — <b>không dán thông tin mật của gói thầu</b> khi chưa được phép. AI có thể sai, luôn đối chiếu lại với văn bản gốc.</div></div>
+   </div></div>`;
+}
+function aiBind(){
+  const c=$('aion'); if(!c) return;
+  c.onchange=()=>{AI.on=c.checked;aiSave();$('aicfg').classList.toggle('hidden',!AI.on);};
+  ['ainha','aimodel','aikey'].forEach(i=>{const e=$(i);if(e)e.oninput=e.onchange=()=>{
+    AI.nha=$('ainha').value;AI.model=$('aimodel').value;AI.key=$('aikey').value;aiSave();};});
+}
+async function aiChay(btnId,outId,noidung){
+  const b=$(btnId),o=$(outId);
+  if(!AI.on||!AI.key) return o.innerHTML=`<div class="warn">Chưa bật AI hoặc chưa nhập khóa API. Xem mục "AI hỗ trợ" bên dưới.</div>`;
+  b.disabled=true;const cu=b.textContent;b.textContent='Đang rà soát…';
+  o.innerHTML=`<div class="note">Đang gửi tới ${NHA[AI.nha].ten}…</div>`;
+  try{
+    const r=await aiHoi(AI_SYS,noidung);
+    o.innerHTML=`<div class="good" style="white-space:pre-wrap;line-height:1.7"><b>🤖 Ý kiến của AI</b>\n\n${esc(r)}</div>`;
+  }catch(e){ o.innerHTML=`<div class="err"><b>Không gọi được AI</b><div class="note" style="color:inherit">${esc(e.message)}</div></div>`; }
+  b.disabled=false;b.textContent=cu;
+}
+;
+/* ================= Tungflows_AI — Lập HSDT (bên nhà thầu) ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(/[^\d.-]/g,''));return isNaN(n)?0:n;};
+const vnd=n=>n?Number(n).toLocaleString('vi-VN'):'';
+const KEY='tf_hsdt_v1';
+let S={goi:{},tick:{},buoc:0,mau:null};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const LOAI={'Xây lắp':'3A','Mua sắm hàng hóa':'4A','Dịch vụ phi tư vấn':'5A','Máy đặt, máy mượn (thiết bị y tế)':'11A'};
+const BUOC=[{t:'Gói thầu',d:'Thông tin dự thầu'},{t:'Danh mục biểu mẫu',d:'Việc phải làm'},
+            {t:'Tự kiểm tra',d:'Trước khi nộp'},{t:'Kết xuất',d:'In & lưu'}];
+
+/* 16 lỗi khiến E-HSDT bị loại — trích từ TT 79/2025 và ngân hàng 390 câu đã xác minh */
+const LOI=[
+ {id:'tk',h:'Dùng tài khoản của nhà thầu, KHÔNG dùng tài khoản chi nhánh',
+  d:'Dù người đại diện pháp luật đã ủy quyền hợp lệ cho giám đốc chi nhánh, việc tham dự thầu vẫn phải thực hiện bằng tài khoản của chính nhà thầu. Dùng tài khoản chi nhánh, công ty con hạch toán phụ thuộc → KHÔNG ĐÁP ỨNG TƯ CÁCH HỢP LỆ.',c:'Điều 27.4 TT 79/2025',m:'chet'},
+ {id:'ld',h:'Liên danh: các thành viên dùng CÙNG thể thức bảo lãnh dự thầu',
+  d:'Tất cả thành viên phải cùng dùng bảo lãnh điện tử, hoặc cùng dùng bảo lãnh bằng giấy. Trộn lẫn hai thể thức → không hợp lệ.',c:'Điều 27.1.a TT 79/2025',m:'chet'},
+ {id:'10b',h:'Kê khai đầy đủ ký mã hiệu, nhãn hiệu, xuất xứ, hãng sản xuất',
+  d:'Trong bảng đề xuất hàng hóa (Mẫu 10B): ghi "theo catalog đính kèm" → E-HSDT bị loại. Ghi "không có" ký mã hiệu trong khi hãng thực tế có → bị loại. Không kê khai → bị loại.',c:'Mẫu 4A Chương IV · câu A097, A212, B020, B021',m:'chet',loai:['Mua sắm hàng hóa','Máy đặt, máy mượn (thiết bị y tế)']},
+ {id:'thue',h:'KHÔNG tuyên bố giá dự thầu chưa gồm thuế, phí, lệ phí',
+  d:'Hồ sơ ghi giá dự thầu không bao gồm thuế, phí, lệ phí → E-HSDT không được tiếp tục xem xét, đánh giá.',c:'Câu B034 ngân hàng đề',m:'chet'},
+ {id:'gg',h:'Thư giảm giá phải nộp ĐÚNG CÁCH và trước thời điểm đóng thầu',
+  d:'Đấu thầu qua mạng: bản scan thư giảm giá đính kèm KHÔNG được xem xét — phải nhập trên webform. Đấu thầu không qua mạng: nộp sau thời điểm đóng thầu (kể cả do thất lạc bưu điện) → không được chấp nhận.',c:'Câu A105, A267',m:'chet'},
+ {id:'file',h:'File đính kèm: không nhiễm virus, không lỗi, KHÔNG đặt mật khẩu',
+  d:'File vi phạm → không được xem xét, đánh giá. Đặt mật khẩu là lỗi hay gặp nhất.',c:'Điều 5 TT 79/2025',m:'chet'},
+ {id:'hdtt',h:'Hợp đồng tương tự và năng lực sản xuất: kê khai VÀ đính kèm file chứng minh',
+  d:'Hai nội dung này bắt buộc phải có file đính kèm. Các nội dung khác chỉ cần kê khai trên webform.',c:'Điều 27.1.b TT 79/2025',m:'nang'},
+ {id:'tin',h:'Cam kết cung cấp tín dụng: phải đính kèm bản scan',
+  d:'Nếu dùng cam kết tín dụng để chứng minh nguồn lực tài chính thì ngoài kê khai còn phải đính kèm bản scan cam kết.',c:'Điều 27.1.b TT 79/2025',m:'nang'},
+ {id:'tc',h:'Số liệu tài chính từ 2021 do Hệ thống tự trích xuất — sửa lệch là GIAN LẬN',
+  d:'Hệ thống tự lấy báo cáo tài chính từ cơ quan đăng ký kinh doanh và thuế điện tử. Nếu tự sửa số liệu lệch với cơ quan thuế dẫn đến sai lệch kết quả lựa chọn nhà thầu → bị coi là gian lận, cấm thầu 3–5 năm.',c:'Điều 27.1.b TT 79/2025 · khoản 4 Điều 16 Luật Đấu thầu',m:'chet'},
+ {id:'rut',h:'KHÔNG rút E-HSDT sau thời điểm đóng thầu',
+  d:'Rút E-HSDT sau đóng thầu trong thời gian hiệu lực → bị tịch thu bảo đảm dự thầu, bị đánh giá về uy tín và khóa tài khoản.',c:'Câu A101, A229',m:'chet'},
+ {id:'sua',h:'Sửa E-HSDT trước đóng thầu: phải RÚT TOÀN BỘ rồi nộp lại',
+  d:'Không có chức năng sửa từng phần. Phải rút toàn bộ E-HSDT đã nộp, sửa, rồi nộp lại bản mới. Áp dụng cả khi E-HSMT được sửa đổi.',c:'Câu A099, A100, A232',m:'nang'},
+ {id:'bd',h:'Bảo đảm dự thầu dưới 50 triệu: chỉ cần CAM KẾT trong đơn dự thầu',
+  d:'Không phải nộp thư bảo lãnh. Bản gốc thư bảo lãnh (nếu có) nộp khi được mời vào đối chiếu tài liệu. Từ chối/không nộp bản gốc trong 05 ngày làm việc → bị xử lý theo cam kết.',c:'Điều 26 TT 79/2025 · câu A225, A226, A259',m:'luu'},
+ {id:'ky',h:'Bảo lãnh dự thầu KHÔNG được ký trước ngày phát hành hồ sơ mời thầu',
+  d:'Thư bảo lãnh hoặc giấy chứng nhận bảo hiểm bảo lãnh ký trước khi phát hành HSMT → bị đánh giá không hợp lệ.',c:'Câu A110',m:'chet'},
+ {id:'ns',h:'Nhân sự chủ chốt không được trùng thời gian với hợp đồng khác',
+  d:'Nếu nhân sự đề xuất đã huy động cho hợp đồng khác trùng thời gian, chủ đầu tư cho phép bổ sung/thay thế TỐI ĐA 02 LẦN. Không có người thay đáp ứng → bị loại VÀ bị đánh giá về uy tín.',c:'Câu B029',m:'nang'},
+ {id:'bh',h:'Liên danh: từng thành viên phải cam kết được nghĩa vụ bảo hành',
+  d:'Mỗi thành viên liên danh phải tự cam kết có năng lực thực hiện nghĩa vụ bảo hành, hoặc có hợp đồng nguyên tắc với đơn vị đủ khả năng.',c:'Câu B024',m:'nang',loai:['Mua sắm hàng hóa','Máy đặt, máy mượn (thiết bị y tế)']},
+ {id:'lr',h:'Được làm rõ, bổ sung tài liệu chứng minh năng lực sau đóng thầu',
+  d:'Nếu tự phát hiện thiếu tài liệu chứng minh năng lực, kinh nghiệm thì VẪN được gửi bổ sung cho chủ đầu tư. Chủ đầu tư phải dành tối thiểu 03 ngày làm việc để làm rõ. Nhưng KHÔNG được bổ sung thứ làm thay đổi bản chất E-HSDT (giá dự thầu, thư giảm giá, ký mã hiệu hàng hóa).',c:'Điều 26, 30 TT 79/2025 · câu A311, A235',m:'luu'}
+];
+
+function loi(){const l=S.goi.loai;return LOI.filter(x=>!x.loai||x.loai.includes(l));}
+function steps(){
+  $('steps').innerHTML=BUOC.map((b,i)=>`<div class="${i===S.buoc?'on':''} ${i<S.buoc?'done':''}" data-i="${i}">${i+1}. ${b.t}<b>${b.d}</b></div>`).join('');
+  $('steps').querySelectorAll('div').forEach(d=>d.onclick=()=>{S.buoc=+d.dataset.i;save();render();});
+}
+const nav=(b,n,l)=>`<div class="bar">${b?'<button class="g" onclick="go(-1)">← Quay lại</button>':''}
+ ${n?`<button onclick="go(1)">${l||'Tiếp tục →'}</button>`:''}
+ <button class="g" style="margin-left:auto" onclick="reset()">Làm lại</button></div>`;
+window.go=d=>{S.buoc=Math.max(0,Math.min(3,S.buoc+d));save();render();};
+window.reset=()=>{if(confirm('Xóa toàn bộ dữ liệu đang nhập?')){S={goi:{},tick:{},buoc:0,mau:null};save();render();}};
+function render(){steps();[s1,s2,s3,s4][S.buoc]();aiBind();}
+
+function s1(){
+  const g=S.goi;
+  $('app').innerHTML=`<div class="card"><b>1. Thông tin gói thầu dự thầu</b>
+   <div class="g2"><div><label>Tên gói thầu</label><input id="ten" value="${esc(g.ten)}"></div>
+    <div><label>Bên mời thầu / Chủ đầu tư</label><input id="cdt" value="${esc(g.cdt)}"></div></div>
+   <div class="g2"><div><label>Tên nhà thầu (đơn vị anh)</label><input id="nt" value="${esc(g.nt)}"></div>
+    <div><label>Số E-TBMT</label><input id="tbmt" value="${esc(g.tbmt)}"></div></div>
+   <div class="g3">
+    <div><label>Loại gói thầu</label><select id="loai">${Object.keys(LOAI).map(x=>`<option ${g.loai===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div><label>Giá trị bảo đảm dự thầu (đồng)</label><input id="bd" value="${esc(g.bd)}"></div>
+    <div><label>Thời điểm đóng thầu</label><input id="dt" value="${esc(g.dt)}" placeholder="VD: 09h00 ngày 15/9/2026"></div>
+   </div>
+   <div class="g3" style="margin-top:12px">
+    <label class="ck"><input type="checkbox" id="ld" ${g.lien_danh?'checked':''}> Dự thầu với tư cách LIÊN DANH</label>
+    <label class="ck"><input type="checkbox" id="tp" ${g.thau_phu?'checked':''}> Có sử dụng nhà thầu phụ</label>
+    <label class="ck"><input type="checkbox" id="cn" ${g.chi_nhanh?'checked':''}> Ủy quyền cho giám đốc chi nhánh</label>
+   </div>
+   <div id="kq"></div></div>${nav(false,true)}`;
+  const M={ten:'ten',cdt:'cdt',nt:'nt',tbmt:'tbmt',loai:'loai',bd:'bd',dt:'dt',ld:'lien_danh',tp:'thau_phu',cn:'chi_nhanh'};
+  const sync=()=>{for(const i in M){const e=$(i);S.goi[M[i]]=e.type==='checkbox'?e.checked:e.value;}
+    S.mau=LOAI[S.goi.loai];save();paint();};
+  for(const i in M){$(i).oninput=sync;$(i).onchange=sync;}
+  function paint(){
+    const t=HSDT[S.mau],nt=t?t.bieu_mau.filter(x=>x.cua==='Nhà thầu').length:0;
+    let h=t?`<div class="mau">E-HSMT gói này lập theo <b>MẪU SỐ ${S.mau}</b>
+      <div class="note" style="color:#cfe3ff;margin-top:5px">Nhà thầu phải hoàn thành <b>${nt} biểu mẫu</b> trong Chương IV</div></div>`:'';
+    const b=num(S.goi.bd);
+    if(b>0&&b<50e6) h+=`<div class="good"><b>Bảo đảm dự thầu dưới 50 triệu</b><div class="note" style="color:inherit">Anh chỉ cần CAM KẾT trong đơn dự thầu, không phải nộp thư bảo lãnh.</div></div>`;
+    if(S.goi.chi_nhanh) h+=`<div class="err"><b>Cảnh báo nghiêm trọng — tài khoản dự thầu</b><div class="note" style="color:inherit">Dù ủy quyền hợp lệ cho giám đốc chi nhánh, việc dự thầu trên Hệ thống VẪN phải dùng tài khoản của nhà thầu. Dùng tài khoản chi nhánh → mất tư cách hợp lệ ngay (Điều 27.4 TT 79/2025).</div></div>`;
+    if(S.goi.lien_danh) h+=`<div class="warn"><b>Liên danh — 3 điều dễ trượt</b><div class="note" style="color:inherit">(1) Các thành viên phải dùng CÙNG thể thức bảo lãnh dự thầu. (2) Từng thành viên phải cam kết được nghĩa vụ bảo hành. (3) Nếu một thành viên gian lận thì KHÔNG hoàn trả bảo đảm dự thầu của CẢ liên danh.</div></div>`;
+    if(S.goi.thau_phu) h+=`<div class="good"><b>Nhà thầu phụ</b><div class="note" style="color:inherit">Chủ đầu tư KHÔNG đánh giá năng lực, kinh nghiệm của nhà thầu phụ. Nhà thầu chính vẫn phải tự đáp ứng năng lực cho cả phần việc giao thầu phụ.</div></div>`;
+    $('kq').innerHTML=h;
+  }
+  sync();
+}
+
+function s2(){
+  const t=HSDT[S.mau]; if(!t) return $('app').innerHTML=`<div class="card">Chưa chọn loại gói thầu.</div>${nav(true,false)}`;
+  const nt=t.bieu_mau.filter(x=>x.cua==='Nhà thầu');
+  const cdt=t.bieu_mau.filter(x=>x.cua==='Chủ đầu tư');
+  const done=nt.filter(x=>S.tick['m'+x.stt]).length;
+  $('app').innerHTML=`<div class="card"><b>2. Danh mục biểu mẫu — Chương IV Mẫu ${S.mau}</b>
+   <p class="note">Nguyên văn theo Thông tư 79/2025/TT-BTC. Đánh dấu khi đã hoàn thành từng biểu mẫu.</p>
+   <div class="prog"><i style="width:${Math.round(done*100/nt.length)}%"></i></div>
+   <p class="note">Đã xong ${done}/${nt.length} biểu mẫu của nhà thầu</p>
+   ${nt.map(x=>{const s=/scan|đính kèm/i.test(x.cach);
+     return `<label class="bm ${S.tick['m'+x.stt]?'ok':''}">
+      <input type="checkbox" data-k="m${x.stt}" ${S.tick['m'+x.stt]?'checked':''}>
+      <span class="bm-t">${esc(x.ten)}</span>
+      <span class="tag ${s?'warn':''}">${esc(x.cach)}</span></label>`;}).join('')}
+   <details style="margin-top:14px"><summary>${cdt.length} biểu mẫu do CHỦ ĐẦU TƯ lập (anh không phải làm)</summary>
+    <div class="tc">${cdt.map(x=>`<p>• ${esc(x.ten)} — <i>${esc(x.cach)}</i></p>`).join('')}</div></details>
+  </div>${nav(true,true,'Sang tự kiểm tra →')}`;
+  $('app').querySelectorAll('input[data-k]').forEach(e=>e.onchange=()=>{S.tick[e.dataset.k]=e.checked;save();render();});
+}
+
+function s3(){
+  const L=loi();
+  const chua=L.filter(x=>!S.tick['l'+x.id]);
+  const chet=chua.filter(x=>x.m==='chet');
+  $('app').innerHTML=`<div class="card"><b>3. Tự kiểm tra trước khi nộp E-HSDT</b>
+   <p class="note">${L.length} điểm khiến hồ sơ bị loại hoặc bị xử lý. Đánh dấu từng điểm sau khi đã tự rà.</p>
+   ${chet.length?`<div class="err"><b>Còn ${chet.length} điểm CHÍ MẠNG chưa rà</b><div class="note" style="color:inherit">Đây là các lỗi làm E-HSDT bị loại thẳng, không được làm rõ hay sửa chữa.</div></div>`
+     :(chua.length?`<div class="warn">Còn ${chua.length} điểm chưa rà (không có điểm chí mạng nào).</div>`
+     :`<div class="good"><b>Đã rà hết ${L.length} điểm</b><div class="note" style="color:inherit">Hồ sơ sẵn sàng nộp. Nhớ nộp trước thời điểm đóng thầu${S.goi.dt?': '+esc(S.goi.dt):''}.</div></div>`)}
+   ${L.map(x=>`<div class="lo ${x.m} ${S.tick['l'+x.id]?'ok':''}">
+     <label class="lo-h"><input type="checkbox" data-l="${x.id}" ${S.tick['l'+x.id]?'checked':''}>
+      <b>${esc(x.h)}</b>
+      <span class="tag ${x.m==='chet'?'bad':(x.m==='nang'?'warn':'')}">${x.m==='chet'?'Bị loại':(x.m==='nang'?'Rủi ro cao':'Cần biết')}</span></label>
+     <div class="lo-d">${esc(x.d)}</div><div class="lo-c">Căn cứ: ${esc(x.c)}</div></div>`).join('')}
+  </div>
+  <div class="card"><b>🤖 Nhờ AI rà soát thêm</b>
+   <p class="note">Dán nội dung anh định ghi trong E-HSDT (mô tả hàng hóa, giải trình năng lực, kê khai hợp đồng tương tự...) để AI soi rủi ro. Bộ kiểm tra phía trên vẫn chạy độc lập, không phụ thuộc AI.</p>
+   <textarea id="aiin" rows="5" placeholder="Dán nội dung cần rà soát..."></textarea>
+   <div class="bar"><button id="aibtn" onclick="raSoat()">🤖 Nhờ AI rà soát</button></div>
+   <div id="aiout"></div></div>
+  ${aiCard()}${nav(true,true,'Sang kết xuất →')}`;
+  $('app').querySelectorAll('input[data-l]').forEach(e=>e.onchange=()=>{S.tick['l'+e.dataset.l]=e.checked;save();render();});
+}
+window.raSoat=()=>{
+  const v=$('aiin').value.trim();
+  if(v.length<20) return $('aiout').innerHTML=`<div class="warn">Hãy dán ít nhất vài dòng nội dung cần rà soát.</div>`;
+  aiChay('aibtn','aiout',
+   `Tôi là NHÀ THẦU đang chuẩn bị hồ sơ dự thầu qua mạng (E-HSDT).\n`+
+   `Gói thầu: ${S.goi.ten||'(chưa ghi)'}\nLoại gói thầu: ${S.goi.loai||''}\n`+
+   `E-HSMT lập theo Mẫu số ${S.mau} Thông tư 79/2025/TT-BTC.\n`+
+   `${S.goi.lien_danh?'Dự thầu với tư cách LIÊN DANH.\n':''}${S.goi.thau_phu?'Có sử dụng nhà thầu phụ.\n':''}`+
+   `\nHãy rà soát nội dung dưới đây, chỉ ra rủi ro khiến E-HSDT bị loại hoặc bị đánh giá không đạt, và đề xuất cách sửa:\n\n${v}`);
+};
+
+function s4(){
+  const t=HSDT[S.mau],L=loi();
+  const nt=t?t.bieu_mau.filter(x=>x.cua==='Nhà thầu'):[];
+  const done=nt.filter(x=>S.tick['m'+x.stt]).length;
+  const ra=L.filter(x=>S.tick['l'+x.id]).length;
+  $('app').innerHTML=`<div class="card"><b>4. Kết xuất</b>
+   <table style="margin-top:10px"><tr><th>Hạng mục</th><th style="width:120px">Tiến độ</th></tr>
+    <tr><td>Biểu mẫu nhà thầu phải hoàn thành</td><td class="c"><b>${done}/${nt.length}</b></td></tr>
+    <tr><td>Điểm tự kiểm tra đã rà</td><td class="c"><b>${ra}/${L.length}</b></td></tr></table>
+   <div class="bar">
+    <button onclick="inDM()">🖨️ In danh mục biểu mẫu</button>
+    <button class="g" onclick="inKT()">🖨️ In bản tự kiểm tra</button>
+   </div>
+   <div class="bar"><button class="g" onclick="xuat()">⬇️ Lưu hồ sơ đang làm (.json)</button>
+    <button class="g" onclick="$('imp').click()">⬆️ Mở hồ sơ đã lưu</button>
+    <input type="file" id="imp" accept=".json" style="display:none"></div>
+  </div>${aiCard()}${nav(true,false)}`;
+  $('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+   r.onload=()=>{try{S=Object.assign({goi:{},tick:{},buoc:0},JSON.parse(r.result));save();render();}catch(x){alert('File không hợp lệ.');}};
+   r.readAsText(f);};
+}
+window.xuat=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);
+ a.download='HSDT_'+(S.goi.ten||'goithau').replace(/[^\w]+/g,'-').slice(0,40)+'.json';
+ document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),400);};
+
+const CSS=`<style>body{font-family:"Times New Roman",serif;font-size:13pt;max-width:19cm;margin:1.5cm auto;color:#000;line-height:1.5}
+h1{font-size:15pt;text-align:center}table{width:100%;border-collapse:collapse;margin:8px 0;font-size:11pt}
+th,td{border:1px solid #000;padding:5px 7px;vertical-align:top}th{background:#e9e9e9}
+.c{text-align:center}.i{font-style:italic}@media print{body{margin:0}}</style>`;
+function win(h,t){const w=window.open('','_blank');
+ if(!w)return alert('Trình duyệt chặn cửa sổ in.');
+ w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${t}</title>${CSS}</head><body>${h}</body></html>`);
+ w.document.close();setTimeout(()=>w.print(),500);}
+const HEAD=()=>`<p><b>Gói thầu:</b> ${esc(S.goi.ten)}<br><b>Bên mời thầu:</b> ${esc(S.goi.cdt)}<br>
+ <b>Nhà thầu:</b> ${esc(S.goi.nt)}<br><b>Số E-TBMT:</b> ${esc(S.goi.tbmt)}<br>
+ <b>Thời điểm đóng thầu:</b> ${esc(S.goi.dt)}</p><hr>`;
+const FOOT=()=>`<p style="margin-top:24px;font-size:9.5pt;text-align:center;color:#555">Theo Mẫu số ${S.mau} — Thông tư số 79/2025/TT-BTC · Hỗ trợ bởi Tungflows_AI</p>`;
+
+window.inDM=()=>{const t=HSDT[S.mau];if(!t)return;
+ const nt=t.bieu_mau.filter(x=>x.cua==='Nhà thầu');
+ win(`<h1>DANH MỤC BIỂU MẪU NHÀ THẦU PHẢI HOÀN THÀNH</h1>`+HEAD()+
+  `<table><tr><th style="width:7%">Stt</th><th>Biểu mẫu</th><th style="width:24%">Cách thức</th><th style="width:10%">Xong</th></tr>`+
+  nt.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${esc(x.ten)}</td><td>${esc(x.cach)}</td><td class="c">${S.tick['m'+x.stt]?'X':''}</td></tr>`).join('')
+  +`</table>`+FOOT(),'Danh mục biểu mẫu E-HSDT');};
+
+window.inKT=()=>{const L=loi();
+ win(`<h1>BẢN TỰ KIỂM TRA TRƯỚC KHI NỘP E-HSDT</h1>`+HEAD()+
+  `<table><tr><th style="width:12%">Mức độ</th><th style="width:34%">Nội dung kiểm tra</th><th>Giải thích và căn cứ</th><th style="width:8%">Đã rà</th></tr>`+
+  L.map(x=>`<tr><td class="c"><b>${x.m==='chet'?'BỊ LOẠI':(x.m==='nang'?'Rủi ro cao':'Cần biết')}</b></td>
+   <td>${esc(x.h)}</td><td>${esc(x.d)}<br><i>Căn cứ: ${esc(x.c)}</i></td>
+   <td class="c">${S.tick['l'+x.id]?'X':''}</td></tr>`).join('')
+  +`</table><p class="i" style="margin-top:12px">Bản tự kiểm tra do phần mềm sinh tự động, mang tính hỗ trợ. Người ký hồ sơ dự thầu chịu trách nhiệm cuối cùng.</p>`+FOOT(),
+  'Bản tự kiểm tra E-HSDT');};
+
+render();
+
+</script>
+</body></html>
